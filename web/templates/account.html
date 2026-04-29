@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Account Settings</h1>
+    <p>GitHub ID: {{ user.github_id }}</p>
+    <form hx-patch="/api/user/preferences" hx-swap="none">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Theme
+            <select name="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </label>
+        <label>Items Per Page
+            <select name="items_per_page">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+            </select>
+        </label>
+        <button class="btn" type="submit">Save Preferences</button>
+    </form>
+</section>
+{% endblock %}

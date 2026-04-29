@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Portal Dashboard</h1>
+    <p>Connected to external backend endpoints for classify and profile management.</p>
+</section>
+<section class="card">
+    <h2>Quick Classify</h2>
+    <form hx-get="/api/classify" hx-target="#classify-result" hx-swap="innerHTML">
+        <label for="name">Name</label>
+        <input id="name" name="name" placeholder="Enter a name">
+        <button class="btn" type="submit">Classify</button>
+    </form>
+    <pre id="classify-result">Classification result appears here.</pre>
+</section>
+<section class="quick-actions">
+    <a class="btn" href="/profiles">View All Profiles</a>
+    <a class="btn" href="/search">Search</a>
+</section>
+{% endblock %}

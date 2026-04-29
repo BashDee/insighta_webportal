@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Profiles{% endblock %}
+
+{% block content %}
+<section class="split-layout">
+    <aside class="filters card">
+        <h2>Filters</h2>
+        <form hx-get="/api/profiles" hx-target="#results" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label><input type="checkbox" name="gender" value="male"> Male</label>
+            <label><input type="checkbox" name="gender" value="female"> Female</label>
+            <button class="btn" type="submit">Apply Filters</button>
+        </form>
+    </aside>
+    <section id="results" class="card">
+        <h2>Profiles</h2>
+        <p>Results from GET /api/profiles will render here as JSON in this first slice.</p>
+    </section>
+</section>
+{% endblock %}

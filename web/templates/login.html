@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <h1>Sign In</h1>
+    <p>Continue with GitHub to access demographic profile analytics.</p>
+    <a class="btn" href="/auth/github">Login with GitHub</a>
+    <noscript>
+        <p>JavaScript is disabled. Basic navigation still works, but live updates are unavailable.</p>
+    </noscript>
+</section>
+{% endblock %}

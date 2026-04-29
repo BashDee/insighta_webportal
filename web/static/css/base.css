@@ -1,0 +1,49 @@
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1a1f2b;
+    --primary: #0b7285;
+    --border: #d8dee7;
+    --danger: #c92a2a;
+}
+
+[data-theme="dark"] {
+    --bg: #101418;
+    --surface: #172029;
+    --text: #f8fafc;
+    --primary: #4dd4ac;
+    --border: #263241;
+    --danger: #ff6b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #d7f4ff 0%, var(--bg) 40%);
+    color: var(--text);
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.site-header,
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+}

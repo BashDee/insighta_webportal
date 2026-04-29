@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile Detail{% endblock %}
+
+{% block content %}
+<section class="card">
+    <a href="/profiles">Back to profiles</a>
+    <h1>Profile {{ profile_id }}</h1>
+    <p>Detail view scaffold with admin controls to be connected to /api/profiles/{{ profile_id }}.</p>
+    {% if user.role == 'admin' %}
+    <button class="btn danger">Delete</button>
+    {% endif %}
+</section>
+{% endblock %}

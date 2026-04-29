@@ -1,0 +1,11 @@
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
