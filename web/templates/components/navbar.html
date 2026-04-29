@@ -1,10 +1,13 @@
 <header class="site-header">
     <div class="brand">Insighta Profiles</div>
     <nav>
-        <a href="/dashboard">Dashboard</a>
-        <a href="/profiles">Profiles</a>
-        <a href="/search">Search</a>
-        <a href="/account">Account</a>
-        <a href="/auth/logout">Logout</a>
+        {% if request.cookies.get('access_token') %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profiles">Profiles</a>
+            <a href="/search">Search</a>
+            <a href="/account">Account</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
     </nav>
 </header>
